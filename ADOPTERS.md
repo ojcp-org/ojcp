@@ -35,6 +35,7 @@ The authoritative seat table, terms, and nomination process are in [GOVERNANCE.m
 | Recruitics | Reference provider at https://ojcp.dev | Live | 2026-02 |
 | FoundRole | Anonymous read-only provider at https://www.foundrole.com/ojcp/mcp | Live | 2026-08 |
 | freehire | Anonymous read provider over REST and MCP at https://freehire.me/.well-known/ojcp.json | Live | 2026-09 |
+| David Morales (heydavidmorales.com) | Anonymous read-only provider for one third-party listing at https://heydavidmorales.com/.well-known/ojcp.json (MCP at /ojcp/mcp) | Live | 2026-11 |
 | _Add yours via PR_ | | | |
 
 ## Evaluating
