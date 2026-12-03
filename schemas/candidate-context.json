@@ -46,7 +46,7 @@
       "items": {
         "type": "string"
       },
-      "description": "Preferred employment types. Standard values: full_time, part_time, contract, internship, temporary. Additional values MAY be used."
+      "description": "Preferred employment types. Standard values: full_time, part_time, contract, internship, temporary, independent_contractor. Additional values MAY be used."
     },
     "salary_expectation": {
       "type": "object",
