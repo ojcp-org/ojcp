@@ -42,7 +42,8 @@ The authoritative seat table, terms, and nomination process are in [GOVERNANCE.m
 
 | Organization | Notes | Contact (optional) | Since |
 |--------------|-------|--------------------|-------|
-| reqspace.ai | AI recruiting and job seeker platform. Evaluating a provider manifest over customer career pages, and AgentDeclaration for our candidate-side auto-apply agent. | mike@reqspace.ai | 2026-09 || ReLoop.me | Role Quick Check: an MCP tool that reads what a job ad really asks (level, years, requirement inflation, title vs scope, pay disclosed). Evaluating a provider-specific tool and an optional role-read extension. | hello@reloop.me | 2026-12 |
+| reqspace.ai | AI recruiting and job seeker platform. Evaluating a provider manifest over customer career pages, and AgentDeclaration for our candidate-side auto-apply agent. | mike@reqspace.ai | 2026-09 |
+| ReLoop.me | Role Quick Check: an MCP tool that reads what a job ad really asks (level, years, requirement inflation, title vs scope, pay disclosed). Evaluating a provider-specific tool and an optional role-read extension. | hello@reloop.me | 2026-12 |
 | _Add yours via PR_ | | | |
 
 ---
