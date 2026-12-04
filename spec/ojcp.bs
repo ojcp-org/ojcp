@@ -210,7 +210,7 @@ When an [=Agent Declaration=] is provided, the provider MAY use the declared `ag
         "properties": {
           "employment_type": {
             "type": "string",
-            "description": "Standard values: full_time, part_time, contract, internship, temporary. Providers MAY accept additional values."
+            "description": "Standard values: full_time, part_time, contract, internship, temporary, independent_contractor. Providers MAY accept additional values."
           },
           "salary_min": { "type": "number" },
           "salary_max": { "type": "number" },
@@ -664,6 +664,8 @@ Agents MUST accept both forms. A single `Place` remains valid and is the expecte
 </div>
 
 Note: Enumerated fields such as `employmentType` and `experience_level` define standard values but are intentionally open — providers MAY use additional values (e.g., `freelance`, `volunteer`, `apprenticeship`) and agents SHOULD handle unrecognized values gracefully. OJCP normalizes employment types to lowercase (e.g., `full_time`); schema.org uses UPPERCASE (`FULL_TIME`) — providers SHOULD map accordingly.
+
+`employmentType` defines the standard values `full_time`, `part_time`, `contract`, `internship`, `temporary`, and `independent_contractor`. `independent_contractor` means the worker is engaged as a self-employed contractor (for example, paid on a US Form 1099) rather than as anyone's employee. It is distinct from `contract`, which describes a fixed-term engagement and does not say whether the worker is an employee: a fixed-term role through a staffing agency is usually `contract`, and the worker is the agency's employee. The difference decides who handles taxes and which employment protections apply, so a provider that knows a role is independent contractor work SHOULD use `independent_contractor` rather than `contract`.
 
 OJCP-specific extension fields:
 
