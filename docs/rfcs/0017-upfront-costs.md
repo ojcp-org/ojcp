@@ -104,7 +104,7 @@ None. The member is optional and the JobPosting schema already permits additiona
 
 ## Interests
 
-I publish an OJCP provider for one third-party listing (`https://heydavidmorales.com/.well-known/ojcp.json`: remote customer service work with ShyftOff, where I work as an Operations Manager; the apply link is my referral link). That listing has a refundable $40 background-check fee and, for one higher-paying program, a $199 fee ($299 after December 15, 2026) offset by a $300 bonus, which is how I ran into this. I also edit Jobs & Staffing v1 (`https://heydavidmorales.com/ext/jobs/v1/`, CC BY 4.0), whose `costs[]` maps one-to-one to this member and which carries the other fields from the earlier draft in `x_jobs_staffing`. I propose this as an individual, not on behalf of ShyftOff.
+I publish an OJCP provider for one third-party listing (`https://heydavidmorales.com/.well-known/ojcp.json`: remote customer service work with ShyftOff, where I work as an Operations Manager; the apply link is my referral link). That listing has a $40 background-check fee, paid back after 100 productive hours, that covers every program but one; that higher-paying program needs its own $199 background check ($299 after December 15, 2026), offset by a $300 bonus, which is how I ran into this. I also edit Jobs & Staffing v1 (`https://heydavidmorales.com/ext/jobs/v1/`, CC BY 4.0), whose `costs[]` maps one-to-one to this member and which carries the other fields from the earlier draft in `x_jobs_staffing`. I propose this as an individual, not on behalf of ShyftOff.
 
 ## For maintainers — comment period and resolution
 
