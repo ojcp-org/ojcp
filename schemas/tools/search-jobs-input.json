@@ -29,7 +29,7 @@
       "properties": {
         "employment_type": {
           "type": "string",
-          "description": "Standard values: full_time, part_time, contract, internship, temporary. Providers MAY accept additional values."
+          "description": "Standard values: full_time, part_time, contract, internship, temporary, independent_contractor. Providers MAY accept additional values."
         },
         "salary_min": { "type": "number" },
         "salary_max": { "type": "number" },

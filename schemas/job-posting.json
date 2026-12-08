@@ -68,7 +68,7 @@
     },
     "employmentType": {
       "type": "string",
-      "description": "Type of employment. Standard values: full_time, part_time, contract, internship, temporary. Providers MAY use additional values (e.g., freelance, volunteer, apprenticeship). Note: schema.org uses UPPERCASE — OJCP normalizes to lowercase."
+      "description": "Type of employment. Standard values: full_time, part_time, contract, internship, temporary, independent_contractor. Providers MAY use additional values (e.g., freelance, volunteer, apprenticeship). Note: schema.org uses UPPERCASE — OJCP normalizes to lowercase."
     },
     "experienceLevel": {
       "type": "string",
