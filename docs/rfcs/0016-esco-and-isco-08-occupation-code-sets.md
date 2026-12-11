@@ -127,6 +127,13 @@ Filters are values, not code-set-qualified objects, so the provider tells them a
 - Core spec (`spec/ojcp.bs`): the `occupationalCategory` section added by RFC 0009 gains the two code sets and §3 to §5.
 - RFC 0008's scope check: "primary code" becomes "primary code in the scope's code set".
 - Conformance suite: new fixtures for a crosswalked scope match (fails), an ESCO dotted code used as `codeValue` (fails), an ISCO-08 minor group in a posting (fails), and a posting with ESCO and O\*NET-SOC entries matched against a scope in each (passes in each).
+- Further fixtures, so that the rules can be tested rather than read:
+  - a posting whose ESCO entry names an older edition than the consumer supports (the consumer ignores the entry unless it recognises that edition);
+  - an entry in an unknown code set (ignored, never an error);
+  - a posting with both an ESCO and an ISCO-08 entry (each code set is read on its own);
+  - a consumer that recognises only one of the code sets (uses its own, ignores the other);
+  - an ESCO entry whose occupation is valid but whose ISCO-08 entry on the same posting names a different unit group than ESCO assigns (the ISCO-08 filter uses the ISCO-08 entry; neither entry is corrected from the other);
+  - a standing mandate scoped in ESCO meeting a posting with only an ISCO-08 entry (outside the scope: unclassified for that mandate).
 
 ## Alternatives considered
 
