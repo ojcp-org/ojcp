@@ -376,7 +376,7 @@ Providers SHOULD require [=Agent Declaration=] and MAY reject requests without a
 ```
 </div>
 
-**Response:** Returns `ojcp_version`, `application_id`, `status` (`initiated`, `pending_submission`, or `pending_verification`), and an `apply_path` descriptor with `type`, `required_fields`, `url`, and `supports_agent_submission`. When `status` is `pending_verification`, includes `verification_steps` — an array of [=Verification Steps=] the candidate must complete before the application can proceed — and `verification_deadline`, an ISO 8601 timestamp after which incomplete verifications cause the application to expire (see [OJCP Candidate Verification: Verification Deadline](verification/#identity-async-deadline)). May include `session_token` for multi-step flows, `expires_at`, and `screening_questions` — an array of questions the candidate must answer, each with `question_id`, `question_text`, `answer_type`, and optional `options`. Questions MAY include validation constraints: `min_length`/`max_length` for text, `pattern` (regex) for format validation, and `min`/`max` for number and date answers. Agents include the answers in `submit_application`'s `application_data.answers` keyed by `question_id`.
+**Response:** Returns `ojcp_version`, `application_id`, `status` (`initiated`, `pending_submission`, or `pending_verification`), and an `apply_path` descriptor with `type`, `required_fields`, `url`, and `supports_agent_submission`. When `status` is `pending_verification`, includes `verification_steps` — an array of [=Verification Steps=] the candidate must complete before the application can proceed — and `verification_deadline`, an ISO 8601 timestamp after which incomplete verifications cause the application to expire (see [OJCP Candidate Verification: Verification Deadline](verification/#identity-async-deadline)). May include `session_token` for multi-step flows, `expires_at`, and `screening_questions` — an array of questions the candidate must answer, each with `question_id`, `question_text`, `answer_type`, and optional `options`. For `single_select` and `multi_select` questions, `options` MUST be either an array of strings, where each string is both the submitted value and candidate-facing label, or an array of objects. In the object form, each option MUST include string `value` and `label` members; `value` is submitted in the answer and `label` is presented to the candidate. A single `options` array MUST NOT mix the two forms. Questions MAY include validation constraints: `min_length`/`max_length` for text, `pattern` (regex) for format validation, and `min`/`max` for number and date answers. Agents include the answers in `submit_application`'s `application_data.answers` keyed by `question_id`.
 
 A provider that accepts [=user mandates=] for `submit_application` MUST include `mandate_nonce`, an unpredictable single-use value the agent binds into the mandate's [=action statement=] (see [OJCP Mandates: Mandate Nonce](mandates/#mandate-nonce)).
 
@@ -412,6 +412,18 @@ A `begin_application` response requiring identity verification:
       "proof_delivery": "agent_submitted",
       "estimated_completion_minutes": 5,
       "instructions": "Candidate must complete ID.me identity verification. Open the verification URL in a browser."
+    }
+  ],
+  "screening_questions": [
+    {
+      "question_id": "q_work_authorization",
+      "question_text": "Are you authorized to work in the country where this role is based?",
+      "answer_type": "single_select",
+      "options": [
+        { "value": "1", "label": "Yes" },
+        { "value": "0", "label": "No" }
+      ],
+      "required": true
     }
   ],
   "session_token": "sess_def456",
