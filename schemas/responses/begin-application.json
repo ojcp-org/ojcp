@@ -102,9 +102,30 @@
             "description": "Expected answer format."
           },
           "options": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "Available options for single_select or multi_select questions."
+            "anyOf": [
+              {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value", "label"],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "description": "Value submitted in the answer."
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Candidate-facing display label."
+                    }
+                  }
+                }
+              }
+            ],
+            "description": "Available options for single_select or multi_select questions. Use either an array of strings or an array of objects with value and label."
           },
           "required": {
             "type": "boolean",
