@@ -172,7 +172,7 @@ Retrieve contextual information about an employer — culture, team structure, b
 
 #### `begin_application`
 
-Initiate an application for a job. Returns an apply path descriptor including required fields, the preferred apply mechanism, and a session token for multi-step apply flows. May include `screening_questions` — questions the candidate must answer (with optional validation constraints: `min_length`/`max_length`, `pattern`, `min`/`max`), whose answers are submitted via `application_data` in `submit_application`. When the selected apply path requires identity verification, returns `status: "pending_verification"` with a `verification_steps` array describing the required verification actions. Accepts optional `source_attribution` for traffic source tracking.
+Initiate an application for a job. Returns an apply path descriptor including required fields, the preferred apply mechanism, and a session token for multi-step apply flows. May include `screening_questions` — questions the candidate must answer. Questions can use `required_when` to make a question required when another question's submitted answer matches one of the declared `answer_in` values. They may also include validation constraints: `min_length`/`max_length`, `pattern`, and `min`/`max`. Answers are submitted via `application_data` in `submit_application`. When the selected apply path requires identity verification, returns `status: "pending_verification"` with a `verification_steps` array describing the required verification actions. Accepts optional `source_attribution` for traffic source tracking.
 
 #### `submit_application`
 
