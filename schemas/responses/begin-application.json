@@ -110,6 +110,29 @@
             "type": "boolean",
             "description": "Whether this question must be answered."
           },
+          "required_when": {
+            "type": "object",
+            "required": ["question_id", "answer_in"],
+            "properties": {
+              "question_id": {
+                "type": "string",
+                "description": "Question whose submitted answer controls whether this question is required."
+              },
+              "answer_in": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "anyOf": [
+                    { "type": "string" },
+                    { "type": "number" },
+                    { "type": "boolean" }
+                  ]
+                },
+                "description": "Submitted answer values that make this question required."
+              }
+            },
+            "description": "Condition that makes this question required when the referenced question's answer matches one of these values."
+          },
           "min_length": {
             "type": "integer",
             "description": "Minimum character length for text answers."
@@ -132,7 +155,7 @@
           }
         }
       },
-      "description": "Screening questions the candidate must answer as part of the application. The agent should collect answers and include them in submit_application's application_data."
+      "description": "Screening questions the candidate must answer as part of the application. Questions with required_when are required only when their condition matches. The agent should collect answers and include them in submit_application's application_data."
     },
     "verification_steps": {
       "type": "array",
